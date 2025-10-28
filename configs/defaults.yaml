@@ -1,0 +1,12 @@
+data:
+  raw_csv: data/raw/sensors.csv
+  features_parquet: data/features/features.parquet
+features:
+  target: throughput
+  lags: [1, 2, 3, 6, 12]
+  rolls:
+    - {window: 6, funcs: ["mean","std"]}
+    - {window: 24, funcs: ["mean","std"]}
+model:
+  horizon: 24
+  horizon_unit: "h"   # 'h' (hours) or 'steps' (5-min steps)

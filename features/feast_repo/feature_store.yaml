@@ -1,0 +1,6 @@
+project: industrial_store
+provider: local
+registry: registry.db
+offline_store:
+  type: file
+entity_key_serialization_version: 2
